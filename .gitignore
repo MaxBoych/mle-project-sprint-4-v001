@@ -167,3 +167,7 @@ cython_debug/
 
 # project environment
 env_recsys_start/
+notebook_requirements.py
+duckdb_tmp
+catboost_info
+*.cbm
