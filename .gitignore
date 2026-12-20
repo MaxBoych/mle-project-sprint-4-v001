@@ -171,3 +171,4 @@ notebook_requirements.py
 duckdb_tmp
 catboost_info
 *.cbm
+check.ipynb
