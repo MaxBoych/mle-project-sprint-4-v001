@@ -1,0 +1,32 @@
+services:
+
+  recommendations-app:  
+    env_file:
+      - ./.env
+    build:
+      context: .
+      dockerfile: ./recommendations/Dockerfile
+    ports:
+      - "${RECOMMENDATIONS_DOCKER_EXT_PORT}:${APP_DOCKER_INT_PORT}"
+    volumes:
+      - ./recs_data:/recs_data:ro
+
+
+
+  events-app:
+    env_file:
+      - ./.env
+    build:
+      context: ./events
+      dockerfile: Dockerfile
+    ports:
+      - "${EVENTS_DOCKER_EXT_PORT}:${APP_DOCKER_INT_PORT}"
+  
+  features-app:  
+    env_file:
+      - ./.env
+    build:
+      context: ./features
+      dockerfile: Dockerfile
+    volumes:
+      - ./recs_data:/recs_data:ro

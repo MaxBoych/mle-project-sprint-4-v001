@@ -172,3 +172,4 @@ duckdb_tmp
 catboost_info
 *.cbm
 check.ipynb
+!test_service.log

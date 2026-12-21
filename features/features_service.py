@@ -11,7 +11,7 @@ sim_items_store = SimilarItems()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     sim_items_store.load(
-        '../recs_data/similar.parquet',
+        '/recs_data/similar.parquet',
         columns=['track_id', 'neighbor_track_id', 'similarity'],
     )
     logger.info("Similarity recs data loaded successfully")
